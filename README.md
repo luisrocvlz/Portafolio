@@ -14,8 +14,9 @@ A professional, component-based personal portfolio. Built with **Vite**, **Tailw
 - **Responsive** — adapts to any screen size
 - **Dark / Light mode** — persisted via `localStorage`
 - **Bilingual (ES / EN)** — full i18n system via `data-i18n` attributes
-- **Glassmorphism UI** — custom glass cards, animated blobs, custom cursor
-- **Infinite tech scroll** — SVG logos from [svgl.app](https://svgl.app)
+- **Prerendered** — the page is written into `index.html` at build time, so it reads with JavaScript off
+- **Systems animations** — a request walking a hexagonal architecture and a Python script stepping line by line; both pausable and still under reduced motion
+- **Tech stack** — SVG logos from [svgl.app](https://svgl.app)
 - **Vite build** — fast HMR in development, optimized bundle for production
 
 ### Tech Stack
@@ -36,8 +37,10 @@ A professional, component-based personal portfolio. Built with **Vite**, **Tailw
 src/
 ├── components/     # UI components (Navbar, Hero, Projects, etc.)
 ├── data/           # Decoupled data (projects.js, translations.js, techStack.js)
-├── utils/          # Reusable utilities (theme.js, i18n.js, smoothScroll.js)
-└── styles/         # CSS (main.css — Tailwind + variables + components)
+├── utils/          # Reusable utilities (theme.js, i18n.js, loop.js)
+├── styles/         # CSS (tokens.css, base.css, main.css)
+├── render.js       # The whole page as HTML, prerendered by vite.config.js
+└── main.js         # Browser entry: wires theme, language and animations
 public/
 ├── img/            # Project images & portraits
 └── docs/           # CV PDFs (ES & EN)
@@ -75,7 +78,7 @@ npm run build
 - Edit `src/data/techStack.js` — add SVG URLs from [svgl.app](https://svgl.app) or inline SVG strings
 
 #### Images & CV
-- Portrait: replace `public/img/portrait_light.webp` and `public/img/portrait_dark.webp`
+- Portrait: replace `public/img/portrait.webp` (a square cutout on a transparent background; it stands on the blue field)
 - Project thumbnails: replace images in `public/img/`
 - CV: replace `public/docs/cv_luis_roca_es.pdf` / `public/docs/cv_luis_roca_en.pdf`  
   Then update the filenames in `src/utils/i18n.js`
@@ -112,8 +115,9 @@ Un portafolio personal profesional y basado en componentes. Construido con **Vit
 - **Responsivo** — se adapta a cualquier tamaño de pantalla
 - **Modo oscuro / claro** — persistido con `localStorage`
 - **Bilingüe (ES / EN)** — sistema i18n completo con atributos `data-i18n`
-- **UI Glassmorphism** — glass cards, blobs animados, cursor personalizado
-- **Carrusel de tecnologías** — logos SVG desde [svgl.app](https://svgl.app)
+- **Prerenderizado** — la página se escribe en `index.html` al compilar, así se lee aunque JavaScript falle
+- **Animaciones de sistemas** — una petición que recorre una arquitectura hexagonal y un script de Python que avanza línea a línea; ambas se pueden pausar y quedan quietas con movimiento reducido
+- **Stack tecnológico** — logos SVG desde [svgl.app](https://svgl.app)
 - **Build con Vite** — HMR rápido en desarrollo, bundle optimizado para producción
 
 ### Stack Tecnológico
@@ -134,8 +138,10 @@ Un portafolio personal profesional y basado en componentes. Construido con **Vit
 src/
 ├── components/     # Componentes UI (Navbar, Hero, Projects, etc.)
 ├── data/           # Datos desacoplados (projects.js, translations.js, techStack.js)
-├── utils/          # Utilidades reutilizables (theme.js, i18n.js, smoothScroll.js)
-└── styles/         # CSS (main.css — Tailwind + variables + componentes)
+├── utils/          # Utilidades reutilizables (theme.js, i18n.js, loop.js)
+├── styles/         # CSS (tokens.css, base.css, main.css)
+├── render.js       # La página completa en HTML, prerenderizada por vite.config.js
+└── main.js         # Entrada del navegador: tema, idioma y animaciones
 public/
 ├── img/            # Imágenes de proyectos y retratos
 └── docs/           # CVs en PDF (ES & EN)
@@ -173,7 +179,7 @@ npm run build
 - Edita `src/data/techStack.js` — agrega URLs de SVG desde [svgl.app](https://svgl.app) o strings SVG inline
 
 #### Imágenes y CV
-- Retrato: reemplaza `public/img/portrait_light.webp` y `public/img/portrait_dark.webp`
+- Retrato: reemplaza `public/img/portrait.webp` (un recorte cuadrado con fondo transparente; se apoya sobre el campo azul)
 - Miniaturas: reemplaza las imágenes en `public/img/`
 - CV: reemplaza `public/docs/cv_luis_roca_es.pdf` / `public/docs/cv_luis_roca_en.pdf`  
   Luego actualiza los nombres en `src/utils/i18n.js`
