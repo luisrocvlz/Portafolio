@@ -1,60 +1,50 @@
 /**
  * @file Contact.js
- * @description Contact section with LinkedIn link and Formspree form.
+ * @description "¿Trabajamos juntos?": the close, printed on the ultramarine field. The form posts
+ * to Formspree; LinkedIn and the CV sit beside it as the plain contact details.
  */
 
+import { I18n } from '../utils/i18n.js';
+
 export function Contact() {
+    const t = (k) => I18n.t(k);
+    const cv = I18n.cv();
+
+    const field = (id, name, key, control) => `
+        <div class="form-row">
+          <label for="${id}" class="field-label" data-i18n="${key}">${t(key)}</label>
+          ${control}
+        </div>`;
+
     return `
-    <section id="contact" class="max-w-5xl mx-auto py-16 px-4">
-      <div class="glass-card rounded-[3rem] p-8 md:p-12 relative overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500 rounded-full mix-blend-overlay filter blur-[80px] opacity-20 pointer-events-none"></div>
-
-        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-
-          <div class="text-left">
-            <h2 class="text-4xl font-bold mb-4" data-i18n="contact_title">¿Trabajamos juntos?</h2>
-            <p class="text-muted mb-8 leading-relaxed" data-i18n="contact_subtitle">
-              Estoy siempre abierto a discutir nuevos proyectos, ideas creativas o oportunidades de ser parte de tu visión.
-            </p>
-            <a href="https://www.linkedin.com/in/luisrocavelasquez/" target="_blank"
-              class="inline-flex items-center gap-2 text-sm font-semibold hover:text-blue-500 transition-colors group">
-              <span class="p-2 rounded-full bg-[var(--text-main)] text-[var(--bg-color)] group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                <i class="ph ph-linkedin-logo text-lg"></i>
-              </span>
-              <span>LinkedIn</span>
-            </a>
-          </div>
-
-          <form action="https://formspree.io/f/xkgdbnza" method="POST" class="flex flex-col gap-4">
-            <div class="relative group">
-              <input type="text" name="name"
-                placeholder="Tu Nombre"
-                data-i18n-placeholder="contact_ph_name"
-                required
-                class="w-full bg-white dark:bg-white/5 border border-gray-300 dark:border-[var(--glass-border)] rounded-2xl px-5 py-4 outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-white/10 transition-all placeholder:text-muted/50 text-sm text-[var(--text-main)]">
-            </div>
-            <div class="relative group">
-              <input type="email" name="email"
-                placeholder="Tu Correo electrónico"
-                data-i18n-placeholder="contact_ph_email"
-                required
-                class="w-full bg-white dark:bg-white/5 border border-gray-300 dark:border-[var(--glass-border)] rounded-2xl px-5 py-4 outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-white/10 transition-all placeholder:text-muted/50 text-sm text-[var(--text-main)]">
-            </div>
-            <div class="relative group">
-              <textarea name="message" rows="4"
-                placeholder="¿Cómo puedo ayudarte?"
-                data-i18n-placeholder="contact_ph_msg"
-                required
-                class="w-full bg-white dark:bg-white/5 border border-gray-300 dark:border-[var(--glass-border)] rounded-2xl px-5 py-4 outline-none focus:border-blue-500 focus:bg-white dark:focus:bg-white/10 transition-all placeholder:text-muted/50 text-sm resize-none text-[var(--text-main)]"></textarea>
-            </div>
-            <button type="submit"
-              class="w-full bg-[var(--text-main)] text-[var(--bg-color)] px-6 py-4 rounded-2xl font-bold hover:opacity-90 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2 mt-2 shadow-lg">
-              <i class="ph ph-paper-plane-right text-lg"></i>
-              <span data-i18n="contact_btn_send">Enviar Mensaje</span>
-            </button>
-          </form>
-
+    <section id="contact" class="field contact" aria-labelledby="contact-title">
+      <div class="container grid-12">
+        <div class="lg:col-span-5">
+          <h2 id="contact-title" data-i18n="contact_title">${t('contact_title')}</h2>
+          <p class="lead contact-lead" data-i18n="contact_lead">${t('contact_lead')}</p>
+          <ul class="contact-links" role="list">
+            <li>
+              <a href="https://www.linkedin.com/in/luisrocavelasquez/" target="_blank" rel="noopener" class="btn btn-secondary">
+                <i class="ph ph-linkedin-logo text-xl" aria-hidden="true"></i><span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a href="${cv.href}" download="${cv.file}" data-cv class="btn btn-secondary">
+                <i class="ph ph-file-pdf text-xl" aria-hidden="true"></i><span data-i18n="contact_cv">${t('contact_cv')}</span>
+              </a>
+            </li>
+          </ul>
         </div>
+
+        <form action="https://formspree.io/f/xkgdbnza" method="POST" class="contact-form lg:col-span-6 lg:col-start-7">
+          ${field('contact-name', 'name', 'contact_name', '<input id="contact-name" type="text" name="name" autocomplete="name" required class="field-input">')}
+          ${field('contact-email', 'email', 'contact_email', '<input id="contact-email" type="email" name="email" autocomplete="email" required class="field-input">')}
+          ${field('contact-message', 'message', 'contact_msg', '<textarea id="contact-message" name="message" rows="4" required class="field-input"></textarea>')}
+          <button type="submit" class="btn btn-primary contact-send">
+            <i class="ph ph-paper-plane-right text-lg" aria-hidden="true"></i>
+            <span data-i18n="contact_btn_send">${t('contact_btn_send')}</span>
+          </button>
+        </form>
       </div>
     </section>
   `;

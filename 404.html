@@ -1,39 +1,32 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth dark">
+<html lang="es">
 
 <head>
+    <script>(function (d) {
+            var t = null; try { t = localStorage.getItem('theme'); } catch (e) { }
+            d.classList.toggle('dark', t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches));
+        })(document.documentElement);</script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="theme-color" content="#000000">
-    <title>404 | Luis Roca</title>
+    <title>Página no encontrada | Luis Roca</title>
     <meta name="description" content="Página no encontrada.">
     <meta name="robots" content="noindex">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script type="module" src="/src/main.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 
-<body class="antialiased selection:bg-blue-500 selection:text-white">
-    <div id="app">
-        <!-- 404 content rendered inline since it doesn't need components -->
-        <div class="min-h-screen flex flex-col items-center justify-center text-center px-4">
-            <div
-                class="text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-[var(--text-main)] to-gray-500 mb-6">
-                404</div>
-            <h1 class="text-3xl font-bold mb-3" data-i18n="error_title">Ups, ruta equivocada</h1>
-            <p class="text-muted mb-8 max-w-md" data-i18n="error_desc">Parece que la página que buscas no existe o ha
-                sido movida.</p>
-            <a href="/"
-                class="glass-card px-8 py-3 rounded-full text-sm font-semibold hover:scale-105 transition-transform flex items-center gap-2"
-                data-i18n="btn_home">
-                Volver al Inicio
-            </a>
-        </div>
-    </div>
+<body>
+    <main class="container not-found">
+        <a href="/" class="wordmark"><span>Luis <span class="font-normal">R.</span></span></a>
+        <h1 class="poster-head">404<span class="caret" aria-hidden="true"></span></h1>
+        <p class="lead">Esta ruta no existe o se movió.<br><span lang="en">This page does not exist or has moved.</span></p>
+        <a href="/" class="btn btn-primary">Volver al inicio</a>
+    </main>
 </body>
 
 </html>

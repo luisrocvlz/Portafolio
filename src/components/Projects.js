@@ -1,108 +1,121 @@
 /**
  * @file Projects.js
- * @description Projects section. Renders all project cards from data and
- * handles "Load More / Show Less" toggle behavior.
+ * @description "¿Qué sitios y apps he entregado?": the published work as an index. Each
+ * screenshot sits in a browser frame whose address bar shows the real address. On wide screens
+ * a pinned preview beside the list shows the row under the pointer or the focus; on narrow
+ * screens each row carries its own framed screenshot. Every row is one link. Below the index,
+ * own projects kept in private repositories are listed by name, with no link or screenshot.
  */
 
-import { projects } from '../data/projects.js';
-import { ProjectCard } from './ProjectCard.js';
+import { projects, privateProjects } from '../data/projects.js';
 import { I18n } from '../utils/i18n.js';
 
-export function Projects() {
-    const cards = projects.map(ProjectCard).join('');
+const t = (k) => I18n.t(k);
 
-    const automationCard = `
-    <div class="group glass-card rounded-3xl overflow-hidden hover:-translate-y-2 transition-transform duration-300 relative md:col-span-2">
-      <div class="absolute inset-0 bg-gradient-to-br from-blue-900/10 to-transparent dark:from-blue-900/40 dark:to-black pointer-events-none"></div>
-      <div class="p-8 h-full flex flex-col md:flex-row gap-8 relative z-10 items-center md:items-stretch">
-        <div class="flex-1 flex flex-col items-start justify-center">
-          <div class="flex items-center gap-4 mb-4">
-            <div class="w-12 h-12 rounded-2xl bg-[var(--text-main)] flex items-center justify-center text-[var(--bg-color)]">
-              <i class="ph ph-terminal-window text-2xl"></i>
-            </div>
-            <h3 class="text-2xl font-bold" data-i18n="automation_title">Scripts &amp; Automatización</h3>
-          </div>
-          <p class="text-muted text-sm mb-6 leading-relaxed" data-i18n="automation_desc">
-            Más allá del frontend, desarrollo soluciones de web scraping y automatización de tareas masivas con Python para optimizar flujos de trabajo.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-auto">
-            <span class="px-3 py-1 bg-blue-500/20 text-blue-600 dark:text-blue-300 rounded-full text-xs font-medium">Selenium</span>
-            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-600 dark:text-yellow-300 rounded-full text-xs font-medium">Python</span>
-            <span class="px-3 py-1 bg-red-500/20 text-red-600 dark:text-red-300 rounded-full text-xs font-medium">Automation</span>
-          </div>
-        </div>
-        <div class="w-full md:w-5/12 flex items-center">
-          <div class="w-full glass-card bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 p-5 rounded-2xl relative overflow-hidden group-hover:bg-emerald-500/10 transition-colors duration-500">
-            <div class="absolute -right-6 -top-6 w-24 h-24 bg-emerald-500 rounded-full blur-[50px] opacity-20 group-hover:opacity-30 transition-opacity"></div>
-            <div class="relative z-10">
-              <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 mb-1">
-                <i class="ph ph-trend-up text-lg animate-pulse"></i>
-                <span class="text-[10px] font-bold uppercase tracking-widest" data-i18n="automation_performance">Performance Boost</span>
-              </div>
-              <div class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400 mb-2">300%</div>
-              <p class="text-xs text-muted leading-snug font-medium" data-i18n="automation_stat_desc">
-                Optimización en tiempos de carga y descarga masiva de datos.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+/** A tech entry is a translation key when it starts with `tag_`, a proper noun otherwise. */
+const term = (x) => (x.startsWith('tag_') ? `<span data-i18n="${x}">${t(x)}</span>` : x);
+
+const titleOf = (p) => (p.titleKey ? `<span data-i18n="${p.titleKey}">${t(p.titleKey)}</span>` : p.title);
+
+/** The address as a browser shows it: no scheme, no trailing slash. */
+const host = (href) => href.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+/** The picture for a project: its screenshot, or for this site its own wordmark. */
+function picture(p, cls) {
+    if (!p.imgSrc) {
+        return `<span class="${cls} index-pic--mark" aria-hidden="true"><span class="wordmark wordmark-lg"><span>Luis <span class="font-normal">R.</span></span></span></span>`;
+    }
+    return `<img class="${cls}" src="${p.imgSrc}" alt="" width="640" height="320" loading="lazy" decoding="async">`;
+}
+
+/** The top of a browser window: three window buttons and the address field. Decorative. */
+function bar(url) {
+    return `<span class="browser-bar" aria-hidden="true">
+            <span class="browser-dots"><span></span><span></span><span></span></span>
+            <span class="browser-url"><i class="ph ph-lock-simple"></i>${url}</span>
+          </span>`;
+}
+
+function Row(p, i) {
+    const repo = p.href.includes('github.com');
+    const where = [
+        `<span data-i18n="${p.typeKey}">${t(p.typeKey)}</span>`,
+        p.place,
+        repo ? 'GitHub' : null,
+    ].filter(Boolean).join(', ');
 
     return `
-    <section id="projects" class="mb-24">
-      <div class="flex items-center justify-between mb-8 px-2">
-        <h2 class="text-3xl font-bold" data-i18n="projects_title">Proyectos</h2>
+      <li>
+        <a class="index-row" href="${p.href}" target="_blank" rel="noopener" data-preview="${i}">
+          <span class="index-thumb browser">
+            ${bar(`<span class="browser-host">${host(p.href)}</span>`)}
+            ${picture(p, 'browser-shot')}
+          </span>
+          <span class="index-name">${titleOf(p)}</span>
+          <span class="index-where">${where}</span>
+          <span class="index-desc" data-i18n="${p.descKey}">${t(p.descKey)}</span>
+          <span class="index-tech">${p.tech.map(term).join(', ')}</span>
+          <span class="visually-hidden" data-i18n="proj_new_tab">${t('proj_new_tab')}</span>
+        </a>
+      </li>`;
+}
+
+export function Projects() {
+    const rows = projects.map(Row).join('');
+    const pane = projects.map((p, i) => `
+      <div class="pane-pic${i === 0 ? ' is-active' : ''}" data-pane="${i}">${picture(p, 'pane-img')}</div>`).join('');
+    const urls = projects.map((p, i) => `<span class="pane-url${i === 0 ? ' is-active' : ''}" data-pane-url="${i}">${host(p.href)}</span>`).join('');
+    const kept = privateProjects.map((p) => `
+      <li>
+        <h4 class="built-name">${titleOf(p)}</h4>
+        <p class="built-meta" data-i18n="${p.typeKey}">${t(p.typeKey)}</p>
+        <p class="built-text" data-i18n="${p.descKey}">${t(p.descKey)}</p>
+        <p class="built-meta">${p.tech.join(', ')}</p>
+      </li>`).join('');
+
+    return `
+    <section id="projects" class="section container" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-i18n="projects_title">${t('projects_title')}</h2>
+      <div class="grid-12 index">
+        <ol class="index-list lg:col-span-6" role="list">${rows}</ol>
+        <div class="index-pane lg:col-span-6" aria-hidden="true">
+          <div class="browser browser--lg">
+            ${bar(urls)}
+            <div class="pane-frame">${pane}</div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        ${cards}
-        ${automationCard}
-      </div>
-
-      <div class="mt-12 flex justify-center">
-        <button id="load-more-btn"
-          class="glass-card px-8 py-3 rounded-full text-sm font-semibold hover:bg-white/10 transition-all duration-300 flex items-center gap-2 group hover:scale-105 active:scale-95">
-          <span id="load-more-text" data-i18n="btn_load_more">Ver más proyectos</span>
-          <i id="load-more-icon" class="ph ph-caret-down text-lg group-hover:translate-y-1 transition-transform"></i>
-        </button>
+      <div class="grid-12 built">
+        <div class="lg:col-span-4">
+          <h3 data-i18n="proj_private_title">${t('proj_private_title')}</h3>
+          <p class="section-note" data-i18n="proj_private_note">${t('proj_private_note')}</p>
+        </div>
+        <ul class="built-list built-list--two lg:col-span-8" role="list">${kept}</ul>
       </div>
     </section>
   `;
 }
 
 export function initProjects() {
-    const btn = document.getElementById('load-more-btn');
-    const btnText = document.getElementById('load-more-text');
-    const btnIcon = document.getElementById('load-more-icon');
-    const hiddenProjects = document.querySelectorAll('.hidden-project');
+    const list = document.querySelector('.index-list');
+    const pics = document.querySelectorAll('[data-pane]');
+    const urls = document.querySelectorAll('[data-pane-url]');
+    if (!list || !pics.length) return;
 
-    if (!btn || !hiddenProjects.length) return;
-
-    let isExpanded = false;
-
-    btn.addEventListener('click', () => {
-        isExpanded = !isExpanded;
-
-        hiddenProjects.forEach((project) => {
-            if (isExpanded) {
-                project.classList.remove('hidden');
-                project.classList.add('animate-fade-in');
-            } else {
-                project.classList.add('hidden');
-                project.classList.remove('animate-fade-in');
-            }
+    let active = 0;
+    const show = (i) => {
+        if (i === active) return;
+        [pics, urls].forEach((set) => {
+            set[active]?.classList.remove('is-active');
+            set[i]?.classList.add('is-active');
         });
+        active = i;
+    };
 
-        btnText.setAttribute('data-i18n', isExpanded ? 'btn_show_less' : 'btn_load_more');
-        btnText.innerText = isExpanded ? I18n.t('btn_show_less') : I18n.t('btn_load_more');
-        btnIcon.className = isExpanded
-            ? 'ph ph-caret-up text-lg group-hover:-translate-y-1 transition-transform'
-            : 'ph ph-caret-down text-lg group-hover:translate-y-1 transition-transform';
-
-        if (!isExpanded) {
-            document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-        }
+    list.querySelectorAll('[data-preview]').forEach((row) => {
+        const i = Number(row.dataset.preview);
+        row.addEventListener('pointerenter', () => show(i));
+        row.addEventListener('focus', () => show(i));
     });
 }

@@ -1,73 +1,33 @@
 /**
  * @file main.js
- * @description Application entry point. Imports all components, utilities, and styles.
- * Renders the full page by injecting components into the DOM.
+ * @description Browser entry point. The page arrives prerendered (vite.config.js writes
+ * renderPage() into #app at build time); this file only renders as a fallback when #app is
+ * empty, then wires the interactive parts.
  */
 
-// --- Styles ---
 import './styles/main.css';
 
-// --- Utilities ---
 import { Theme } from './utils/theme.js';
 import { I18n } from './utils/i18n.js';
-import { initSmoothScroll } from './utils/smoothScroll.js';
-
-// --- Data ---
 import { translations } from './data/translations.js';
+import { renderPage } from './render.js';
 
-// --- Components ---
-import { Background } from './components/Background.js';
-import { Cursor, initCursor } from './components/Cursor.js';
-import { Navbar, initNavbar } from './components/Navbar.js';
-import { Hero } from './components/Hero.js';
-import { About } from './components/About.js';
-import { TechScroll, syncTechScrollTheme } from './components/TechScroll.js';
-import { Experience, initExperience } from './components/Experience.js';
-import { Projects, initProjects } from './components/Projects.js';
-import { Contact } from './components/Contact.js';
-import { Footer } from './components/Footer.js';
+import { initNavbar } from './components/Navbar.js';
+import { initWalk } from './components/Walk.js';
+import { initAutomation } from './components/Automation.js';
+import { initProjects } from './components/Projects.js';
 
-// ─────────────────────────────────────────────
-// 1. Initialize i18n & theme BEFORE rendering
-//    so ProjectCard can call I18n.t() correctly
-// ─────────────────────────────────────────────
+const app = document.getElementById('app');
+if (app && !app.firstElementChild) app.innerHTML = renderPage();
+
 I18n.init(translations);
 Theme.init();
 
-// ─────────────────────────────────────────────
-// 2. Render HTML into the #app shell
-// ─────────────────────────────────────────────
-const app = document.getElementById('app');
+// The prerendered year is the build's; keep it current.
+const year = String(new Date().getFullYear());
+document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = year; });
 
-app.innerHTML = `
-  ${Background()}
-  ${Cursor()}
-  ${Navbar()}
-
-  <main class="container mx-auto px-4 pt-32 pb-20 max-w-5xl">
-    ${Hero()}
-    ${About()}
-    ${TechScroll()}
-    ${Experience()}
-    ${Projects()}
-    ${Contact()}
-    ${Footer()}
-  </main>
-`;
-
-// ─────────────────────────────────────────────
-// 3. Initialize interactive behaviors AFTER render
-// ─────────────────────────────────────────────
-initCursor();
 initNavbar();
-initExperience();
+initWalk();
+initAutomation();
 initProjects();
-initSmoothScroll();
-syncTechScrollTheme();
-
-// Re-sync tech scroll icons on every theme toggle
-const _toggleTheme = Theme.toggle.bind(Theme);
-Theme.toggle = function () {
-  _toggleTheme();
-  syncTechScrollTheme();
-};

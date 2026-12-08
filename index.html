@@ -1,7 +1,14 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth dark">
+<html lang="es">
 
 <head>
+    <!-- Mode before the first paint: the saved choice, else the system setting. Also marks that scripts run. -->
+    <script>(function (d) {
+            var t = null; try { t = localStorage.getItem('theme'); } catch (e) { }
+            var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            d.classList.toggle('dark', dark); d.classList.add('js');
+        })(document.documentElement);</script>
+
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
@@ -15,7 +22,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f0e0b" media="(prefers-color-scheme: dark)">
 
     <!-- SEO -->
     <title>Luis Roca | Ingeniero de Sistemas &amp; Desarrollador Web</title>
@@ -41,20 +49,20 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 
-<body class="antialiased selection:bg-blue-500 selection:text-white">
+<body>
 
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MH9Q3223" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
-    <!-- App Shell -->
+    <!-- App shell: filled with the prerendered page at build time (vite.config.js) -->
     <div id="app"></div>
 
     <!-- Entry Point -->

@@ -1,67 +1,67 @@
 /**
  * @file Navbar.js
- * @description Floating top navigation with theme toggle, language toggle, CV download, and contact CTA.
- * Exposes initNavbar() which wires up the button events.
+ * @description Floating bar: the wordmark, four section links, theme, language, the CV and
+ * the contact action. Rendered at build time in light mode and Spanish; Theme and I18n
+ * correct the icon and the strings once the script runs.
  */
 
 import { Theme } from '../utils/theme.js';
 import { I18n } from '../utils/i18n.js';
 
+const links = [
+    ['#systems', 'nav_systems'],
+    ['#about', 'nav_about'],
+    ['#projects', 'nav_projects'],
+    ['#experience', 'nav_experience'],
+];
+
 export function Navbar() {
+    const t = (k) => I18n.t(k);
+    const cv = I18n.cv();
+
     return `
-    <nav class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-[95%] md:w-auto transition-all duration-300">
-      <div class="glass-card rounded-full px-4 py-2 md:px-6 md:py-3 flex items-center justify-between gap-4 md:gap-8">
+    <a href="#main" class="skip-link" data-i18n="skip">${t('skip')}</a>
+    <header class="nav-float">
+      <nav class="nav-bar" aria-label="Principal">
+        <a href="#top" class="wordmark" aria-label="${t('nav_home_label')}" data-i18n-label="nav_home_label">
+          <span>Luis <span class="font-normal">R.</span></span>
+        </a>
 
-        <a href="#" class="text-sm font-semibold tracking-wide hover:opacity-70 transition-colors">Luis R.</a>
+        <ul class="nav-links" role="list">
+          ${links.map(([href, key]) => `<li><a href="${href}" class="nav-link" data-i18n="${key}">${t(key)}</a></li>`).join('')}
+        </ul>
 
-        <div class="hidden md:flex space-x-6">
-          <a href="#about"   class="text-xs font-medium text-muted hover:text-[var(--text-main)] transition-colors uppercase tracking-wider" data-i18n="nav_about">Perfil</a>
-          <a href="#experience" class="text-xs font-medium text-muted hover:text-[var(--text-main)] transition-colors uppercase tracking-wider" data-i18n="nav_experience">Trayectoria</a>
-          <a href="#projects" class="text-xs font-medium text-muted hover:text-[var(--text-main)] transition-colors uppercase tracking-wider" data-i18n="nav_projects">Proyectos</a>
-          <a href="#stack"   class="text-xs font-medium text-muted hover:text-[var(--text-main)] transition-colors uppercase tracking-wider" data-i18n="nav_stack">Stack</a>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <!-- Theme toggle -->
-          <button
-            id="theme-btn"
-            class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors focus:outline-none"
-            aria-label="Toggle Theme"
-            data-i18n-title="theme_tooltip">
-            <i id="theme-icon" class="ph ph-sun text-lg"></i>
+        <div class="flex items-center gap-1">
+          <button id="theme-btn" type="button" class="btn btn-icon"
+            aria-label="${t('theme_label')}" data-i18n-label="theme_label"
+            title="${t('theme_tooltip')}" data-i18n-title="theme_tooltip">
+            <i id="theme-icon" class="ph ph-moon text-lg" aria-hidden="true"></i>
           </button>
 
-          <!-- Language toggle -->
-          <button
-            id="lang-btn"
-            class="flex items-center gap-1 px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition-colors text-xs font-bold w-12 justify-center"
-            data-i18n-title="lang_tooltip">
-            <span id="lang-text">EN</span>
+          <button id="lang-btn" type="button" class="btn btn-icon" lang="en"
+            aria-label="${t('lang_label')}" data-i18n-label="lang_label"
+            title="${t('lang_tooltip')}" data-i18n-title="lang_tooltip">
+            <span id="lang-text" aria-hidden="true">EN</span>
           </button>
 
-          <!-- CV download -->
-          <a id="cv-btn"
-            href="/docs/cv_luis_roca_es.pdf"
-            download="Luis_Roca_CV_ES.pdf"
-            class="group relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center justify-center text-[var(--text-main)]">
-            <i class="ph ph-file-pdf text-lg"></i>
-            <span class="absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-800 text-white text-[10px] font-bold rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-50">CV</span>
+          <a href="${cv.href}" download="${cv.file}" data-cv class="btn btn-icon gap-1"
+            aria-label="${t('cv_label')}" data-i18n-label="cv_label">
+            <i class="ph ph-file-pdf text-lg" aria-hidden="true"></i>
+            <span>CV</span>
           </a>
 
-          <!-- Contact CTA -->
-          <a href="#contact"
-            class="hidden sm:block bg-[var(--text-main)] text-[var(--bg-color)] text-xs font-semibold px-4 py-2 rounded-full hover:opacity-90 transition-opacity"
-            data-i18n="nav_contact">
-            Contactar
-          </a>
+          <a href="#contact" class="btn btn-primary btn-sm ml-1 nav-cta" data-i18n="nav_contact">${t('nav_contact')}</a>
         </div>
-
-      </div>
-    </nav>
+      </nav>
+    </header>
   `;
 }
 
 export function initNavbar() {
     document.getElementById('theme-btn')?.addEventListener('click', () => Theme.toggle());
-    document.getElementById('lang-btn')?.addEventListener('click', () => I18n.toggle());
+    document.getElementById('lang-btn')?.addEventListener('click', () => {
+        I18n.toggle();
+        // The button names the language it switches to.
+        document.getElementById('lang-btn')?.setAttribute('lang', I18n.currentLang === 'es' ? 'en' : 'es');
+    });
 }

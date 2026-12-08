@@ -1,6 +1,6 @@
 /**
  * @file techStack.js
- * @description Technology and tool list for the infinite scroll ticker.
+ * @description Technology and tool list for the stack section, in groups.
  * SVG logos from svgl.app where available; custom inline SVGs otherwise.
  */
 
@@ -17,31 +17,60 @@ const googleAnalyticsSvg = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/20
 
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Grouped as the stack section lists them, in three columns of two rows on wide screens.
+// `groupKey` is a translation key.
 export const techStack = [
-    // — Programming Languages —
-    { svgUrl: 'https://svgl.app/library/python.svg', label: 'Python' },
-    { svgUrl: 'https://svgl.app/library/javascript.svg', label: 'JavaScript' },
-    { svgUrl: 'https://svgl.app/library/php.svg', label: 'PHP' },
-
-    // — Databases —
-    { svgUrl: 'https://svgl.app/library/mysql-icon-light.svg', label: 'MySQL', darkSvgUrl: 'https://svgl.app/library/mysql-icon-dark.svg' },
-
-    // — Dev Tools & IDEs —
-    { svgUrl: 'https://svgl.app/library/git.svg', label: 'Git' },
-    { svgUrl: 'https://svgl.app/library/vscode.svg', label: 'VS Code' },
-
-    // — CMS & Marketing —
-    { svgUrl: 'https://svgl.app/library/wordpress.svg', label: 'WordPress' },
-    { svgSrc: clientifySvg, label: 'Clientify' },
-    { svgSrc: googleAdsSvg, label: 'Google Ads' },
-    { svgSrc: googleAnalyticsSvg, label: 'Analytics' },
-
-    // — AI Coding Assistants —
-    { svgUrl: 'https://svgl.app/library/claude-ai-icon.svg', label: 'Claude' },
-    { svgUrl: 'https://svgl.app/library/copilot.svg', label: 'Copilot' },
-    { svgUrl: 'https://svgl.app/library/gemini.svg', label: 'Gemini' },
-    { svgUrl: 'https://svgl.app/library/antigravity.svg', label: 'Antigravity' },
-
-    // — Design —
-    { svgUrl: 'https://svgl.app/library/canva.svg', label: 'Canva' },
+    {
+        groupKey: 'stack_g_code',
+        items: [
+            { svgUrl: 'https://svgl.app/library/typescript.svg', label: 'TypeScript' },
+            { svgUrl: 'https://svgl.app/library/javascript.svg', label: 'JavaScript' },
+            { svgUrl: 'https://svgl.app/library/python.svg', label: 'Python' },
+            { svgUrl: 'https://svgl.app/library/php.svg', label: 'PHP', darkSvgUrl: 'https://svgl.app/library/php_dark.svg' },
+            { svgUrl: 'https://svgl.app/library/mysql-icon-light.svg', label: 'MySQL', darkSvgUrl: 'https://svgl.app/library/mysql-icon-dark.svg' },
+        ],
+    },
+    {
+        groupKey: 'stack_g_frame',
+        items: [
+            { svgUrl: 'https://svgl.app/library/react_light.svg', label: 'React', darkSvgUrl: 'https://svgl.app/library/react_dark.svg' },
+            { svgUrl: 'https://svgl.app/library/nodejs.svg', label: 'Node.js' },
+            { svgUrl: 'https://svgl.app/library/expressjs.svg', label: 'Express', darkSvgUrl: 'https://svgl.app/library/expressjs_dark.svg' },
+            { svgUrl: 'https://svgl.app/library/tailwindcss.svg', label: 'Tailwind CSS' },
+        ],
+    },
+    {
+        groupKey: 'stack_g_test',
+        items: [
+            { svgUrl: 'https://svgl.app/library/playwright.svg', label: 'Playwright' },
+            { svgUrl: 'https://cdn.simpleicons.org/selenium', label: 'Selenium' },
+            { svgUrl: 'https://svgl.app/library/jest.svg', label: 'Jest' },
+        ],
+    },
+    {
+        groupKey: 'stack_g_ai',
+        items: [
+            { svgUrl: 'https://svgl.app/library/claude-code.svg', label: 'Claude Code' },
+            { svgUrl: 'https://svgl.app/library/copilot.svg', label: 'Copilot', darkSvgUrl: 'https://svgl.app/library/copilot_dark.svg' },
+            { svgUrl: 'https://svgl.app/library/gemini.svg', label: 'Gemini' },
+            { svgUrl: 'https://svgl.app/library/antigravity.svg', label: 'Antigravity' },
+        ],
+    },
+    {
+        groupKey: 'stack_g_web',
+        items: [
+            { svgUrl: 'https://svgl.app/library/wordpress.svg', label: 'WordPress' },
+            { svgSrc: clientifySvg, label: 'Clientify' },
+            { svgSrc: googleAdsSvg, label: 'Google Ads' },
+            { svgSrc: googleAnalyticsSvg, label: 'Analytics' },
+        ],
+    },
+    {
+        groupKey: 'stack_g_tools',
+        items: [
+            { svgUrl: 'https://svgl.app/library/git.svg', label: 'Git' },
+            { svgUrl: 'https://svgl.app/library/vscode.svg', label: 'VS Code' },
+            { svgUrl: 'https://svgl.app/library/canva.svg', label: 'Canva' },
+        ],
+    },
 ];
