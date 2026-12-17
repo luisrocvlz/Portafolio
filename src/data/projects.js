@@ -115,13 +115,17 @@ export const projects = [
 export const privateProjects = [
     {
         id: 'venetrack',
+        year: 2026,
+        highlights: ['proj_venetrack_h1', 'proj_venetrack_h2', 'proj_venetrack_h3'],
         title: 'VeneTrack',
         typeKey: 'type_app',
         descKey: 'proj_venetrack_desc',
-        tech: ['Kotlin', 'Jetpack Compose', 'Room'],
+        tech: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager'],
     },
     {
         id: 'electricwatch',
+        year: 2026,
+        highlights: ['proj_electric_h1', 'proj_electric_h2', 'proj_electric_h3'],
         title: 'ElectricWatch',
         typeKey: 'type_app',
         descKey: 'proj_electric_desc',
@@ -129,13 +133,17 @@ export const privateProjects = [
     },
     {
         id: 'fin-glass',
+        year: 2026,
+        highlights: ['proj_finglass_h1', 'proj_finglass_h2', 'proj_finglass_h3'],
         title: 'Fin Glass',
         typeKey: 'type_web_app',
         descKey: 'proj_finglass_desc',
-        tech: ['React', 'Tailwind CSS'],
+        tech: ['React', 'React Router', 'Tailwind CSS'],
     },
     {
         id: 'autodata',
+        year: 2024,
+        highlights: ['proj_autodata_h1', 'proj_autodata_h2', 'proj_autodata_h3'],
         titleKey: 'proj_autodata_title',
         typeKey: 'type_automation',
         descKey: 'proj_autodata_desc',

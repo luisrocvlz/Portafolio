@@ -181,6 +181,19 @@
   .row:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
   .row-icon { grid-row: span 2; padding-top: 0.15em; font-size: 1.5rem; color: var(--color-ink-2); }
   .row-text { grid-column: 2; color: var(--color-ink-2); }
+  .row-case { margin-top: var(--space-xs); color: var(--color-muted); }
+
+  /* Tool names as small flat tags */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+  .chip { padding: 0.35em 0.6em; background: var(--color-paper-2); color: var(--color-ink-2); font: 500 var(--text-xs) / 1.2 var(--font-body); }
+
+  /* About: the facts a hiring team reads first */
+  .facts { margin: var(--space-xl) 0 0; }
+  .fact { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+  .fact:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .fact dt { font: 500 var(--text-sm) / 1.5 var(--font-body); color: var(--color-muted); }
+  .fact dd { margin: 0; color: var(--color-ink); }
+  .about-cv { margin-top: var(--space-lg); gap: var(--space-xs); }
 
   /* ── Systems: the walk in words ─────────────────────── */
   .steps { display: grid; gap: var(--space-lg); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; counter-reset: step; }
@@ -196,7 +209,18 @@
   .built-list { display: grid; gap: var(--space-lg) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
   .built-name { margin: 0; font: 700 var(--text-lg) / 1.2 var(--font-display); letter-spacing: var(--tracking-display); }
   .built-text { margin-top: var(--space-xs); color: var(--color-ink-2); }
-  .built-meta { margin-top: var(--space-2xs); font: 500 var(--text-sm) / 1.4 var(--font-body); color: var(--color-muted); }
+
+  /* Private repositories: one flat sheet each, the facts, three points and the tools */
+  .repos { display: grid; gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
+  .repo { display: flex; flex-direction: column; padding: var(--space-lg); background: var(--color-paper-2); color: var(--color-ink); }
+  .repo-meta { display: flex; align-items: center; gap: 0.4em; font: 500 var(--text-sm) / 1.4 var(--font-body); color: var(--color-muted); }
+  .repo-name { max-width: none; margin-top: var(--space-xs); font: 700 var(--text-xl) / 1.15 var(--font-display); letter-spacing: var(--tracking-display); }
+  .repo-desc { margin-top: var(--space-sm); }
+  .repo-points { display: grid; gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-ink-2); }
+  .repo-points > li { position: relative; padding-left: 1.1em; }
+  .repo-points > li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.5em; height: 2px; background: var(--color-muted); }
+  .repo .chips { margin-top: auto; padding-top: var(--space-md); }
+  .repo .chip { background: var(--color-paper-3); }
 
   /* ── Automation: the script, the running line in red ────── */
   .auto-grid { align-items: center; row-gap: var(--space-xl); }
@@ -458,7 +482,7 @@ html:not(.dark) .tool-logo--dark { display: none; }
   .row-icon { grid-row: auto; }
   .row-text { grid-column: auto; }
   .built-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .built-list--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .index-row { grid-template-columns: minmax(0, 1fr) auto; }
   .index-thumb,
   .index-desc,

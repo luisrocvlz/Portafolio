@@ -66,11 +66,12 @@ export function Projects() {
       <div class="pane-pic${i === 0 ? ' is-active' : ''}" data-pane="${i}">${picture(p, 'pane-img')}</div>`).join('');
     const urls = projects.map((p, i) => `<span class="pane-url${i === 0 ? ' is-active' : ''}" data-pane-url="${i}">${host(p.href)}</span>`).join('');
     const kept = privateProjects.map((p) => `
-      <li>
-        <h4 class="built-name">${titleOf(p)}</h4>
-        <p class="built-meta" data-i18n="${p.typeKey}">${t(p.typeKey)}</p>
-        <p class="built-text" data-i18n="${p.descKey}">${t(p.descKey)}</p>
-        <p class="built-meta">${p.tech.join(', ')}</p>
+      <li class="repo">
+        <p class="repo-meta"><i class="ph ph-lock-simple" aria-hidden="true"></i><span><span data-i18n="${p.typeKey}">${t(p.typeKey)}</span>, ${p.year}</span></p>
+        <h4 class="repo-name">${titleOf(p)}</h4>
+        <p class="repo-desc" data-i18n="${p.descKey}">${t(p.descKey)}</p>
+        <ul class="repo-points" role="list">${p.highlights.map((k) => `<li data-i18n="${k}">${t(k)}</li>`).join('')}</ul>
+        <ul class="chips" role="list">${p.tech.map((x) => `<li class="chip">${x}</li>`).join('')}</ul>
       </li>`).join('');
 
     return `
@@ -91,7 +92,7 @@ export function Projects() {
           <h3 data-i18n="proj_private_title">${t('proj_private_title')}</h3>
           <p class="section-note" data-i18n="proj_private_note">${t('proj_private_note')}</p>
         </div>
-        <ul class="built-list built-list--two lg:col-span-8" role="list">${kept}</ul>
+        <ul class="repos lg:col-span-8" role="list">${kept}</ul>
       </div>
     </section>
   `;
